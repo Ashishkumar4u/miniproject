@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Exercises</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .output {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript Exercises</h1>
+
+<div class="container">
+  <button onclick="greetUser()">Greet the User</button>
+  <button onclick="simpleCalculator()">Simple Calculator</button>
+  <button onclick="ageChecker()">Age Checker</button>
+  <button onclick="numberGuess()">Number Guessing Game (Fixed)</button>
+  <button onclick="print1to10()">Print 1 to 10</button>
+  <button onclick="multiplicationTable()">Multiplication Table</button>
+  <button onclick="sumEvenNumbers()">Sum of Even Numbers (1-100)</button>
+  <button onclick="shoppingList()">Shopping List</button>
+  <button onclick="reverseArray()">Reverse Array</button>
+  <button onclick="searchInArray()">Search in Array</button>
+  <button onclick="fizzBuzz()">FizzBuzz</button>
+  <button onclick="palindromeChecker()">Palindrome Checker</button>
+  <button onclick="quizApp()">Quiz App</button>
+  <button onclick="numberGuessingGame()">Number Guessing Game (Random)</button>
+</div>
+
+<div class="output" id="output"></div>
+
+<script>
+  const output = document.getElementById('output');
+
+  function greetUser() {
+    const name = prompt("What's your name?");
+    output.innerText = "Hello, " + name + "!";
+  }
+
+  function simpleCalculator() {
+    const a = Number(prompt("Enter first number:"));
+    const b = Number(prompt("Enter second number:"));
+    let result = `Sum: ${a + b}\nDifference: ${a - b}\nProduct: ${a * b}\nQuotient: ${a / b}`;
+    output.innerText = result;
+  }
+
+  function ageChecker() {
+    const age = Number(prompt("Enter your age:"));
+    if (age < 18) output.innerText = "You are a minor.";
+    else if (age <= 60) output.innerText = "You are an adult.";
+    else output.innerText = "You are a senior citizen.";
+  }
+
+  function numberGuess() {
+    const secret = 7;
+    const guess = Number(prompt("Guess the number (1-10):"));
+    if (guess === secret) output.innerText = "Correct!";
+    else if (guess < secret) output.innerText = "Too low.";
+    else output.innerText = "Too high.";
+  }
+
+  function print1to10() {
+    let result = "";
+    for (let i = 1; i <= 10; i++) {
+      result += i + "\n";
+    }
+    output.innerText = result;
+  }
+
+  function multiplicationTable() {
+    const num = Number(prompt("Enter a number:"));
+    let result = "";
+    for (let i = 1; i <= 10; i++) {
+      result += `${num} x ${i} = ${num * i}\n`;
+    }
+    output.innerText = result;
+  }
+
+  function sumEvenNumbers() {
+    let sum = 0;
+    for (let i = 2; i <= 100; i += 2) {
+      sum += i;
+    }
+    output.innerText = "Sum of even numbers from 1 to 100 is: " + sum;
+  }
+
+  function shoppingList() {
+    let list = ["Milk", "Eggs", "Bread", "Butter", "Apples"];
+    list.push("Bananas");
+    list.pop();
+    output.innerText = "Final Shopping List:\n" + list.join(", ");
+  }
+
+  function reverseArray() {
+    const arr = [1, 2, 3, 4, 5];
+    const reversed = [...arr].reverse();
+    output.innerText = "Original: " + arr.join(", ") + "\nReversed: " + reversed.join(", ");
+  }
+
+  function searchInArray() {
+    const colors = ["red", "blue", "green"];
+    const userColor = prompt("Enter a color:").toLowerCase();
+    if (colors.includes(userColor)) {
+      output.innerText = userColor + " is in the list.";
+    } else {
+      output.innerText = userColor + " is NOT in the list.";
+    }
+  }
+
+  function fizzBuzz() {
+    let result = "";
+    for (let i = 1; i <= 30; i++) {
+      if (i % 15 === 0) result += "FizzBuzz\n";
+      else if (i % 3 === 0) result += "Fizz\n";
+      else if (i % 5 === 0) result += "Buzz\n";
+      else result += i + "\n";
+    }
+    output.innerText = result;
+  }
+
+  function palindromeChecker() {
+    const word = prompt("Enter a word:");
+    const reversed = word.split("").reverse().join("");
+    if (word === reversed) output.innerText = `${word} is a palindrome.`;
+    else output.innerText = `${word} is NOT a palindrome.`;
+  }
+
+  function quizApp() {
+    const questions = [
+      "What is the capital of France?\n(a) Berlin\n(b) Paris\n(c) Madrid",
+      "Which language runs in a web browser?\n(a) Python\n(b) Java\n(c) JavaScript",
+      "What does CSS stand for?\n(a) Colorful Style Sheets\n(b) Cascading Style Sheets\n(c) Creative Style Sheets",
+      "What year was JavaScript created?\n(a) 1995\n(b) 2005\n(c) 2015",
+      "Which company developed JavaScript?\n(a) Microsoft\n(b) Netscape\n(c) Google"
+    ];
+    const answers = ['b', 'c', 'b', 'a', 'b'];
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+      const userAnswer = prompt(questions[i]).toLowerCase();
+      if (userAnswer === answers[i]) score++;
+    }
+
+    output.innerText = "Your score is: " + score + " out of 5";
+  }
+
+  function numberGuessingGame() {
+    const number = Math.floor(Math.random() * 100) + 1;
+    let guess;
+    let attempts = 0;
+
+    while (guess !== number) {
+      guess = Number(prompt("Guess a number between 1 and 100:"));
+      attempts++;
+      if (guess > number) {
+        alert("Too high!");
+      } else if (guess < number) {
+        alert("Too low!");
+      } else {
+        alert("Correct! You guessed it in " + attempts + " attempts.");
+        output.innerText = "You guessed the number in " + attempts + " attempts.";
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
